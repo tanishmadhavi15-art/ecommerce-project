@@ -214,10 +214,6 @@ function App() {
     return () => clearInterval(dealInterval);
   }, []);
 
-  const handleDotClick = (index) => {
-    setCurrentSlide(index);
-  };
-
   if (showSignIn) {
     return (
       <>
