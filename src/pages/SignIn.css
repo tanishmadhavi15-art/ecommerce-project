@@ -1,0 +1,234 @@
+:root {
+  --signin-ink: #1f2430;
+  --signin-muted: #526072;
+  --signin-paper: #fdfbf7;
+  --signin-card: #ffffff;
+  --signin-strong: #1d4f8c;
+  --signin-strong-2: #0f6e88;
+  --signin-border: #dce4ea;
+  --signin-shadow: 0 16px 40px rgba(8, 25, 44, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.signin-page {
+  min-height: 100vh;
+  padding: 24px;
+  color: var(--signin-ink);
+  background:
+    radial-gradient(circle at 8% 15%, rgba(31, 117, 170, 0.14), transparent 42%),
+    radial-gradient(circle at 90% 0%, rgba(226, 152, 75, 0.26), transparent 36%),
+    linear-gradient(135deg, #f0f5fa 0%, #fdf8ef 100%);
+  display: grid;
+  place-items: center;
+}
+
+.signin-panel {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--signin-shadow);
+  animation: panelReveal 460ms ease-out;
+}
+
+.brand-column {
+  padding: clamp(28px, 4vw, 44px);
+  background:
+    linear-gradient(145deg, rgba(24, 73, 128, 0.95), rgba(19, 108, 129, 0.92)),
+    linear-gradient(0deg, transparent, transparent);
+  color: #f9fcff;
+}
+
+.brand-kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.brand-column h1 {
+  margin: 12px 0 10px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.brand-copy {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.brand-points {
+  margin: 24px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  line-height: 1.35;
+}
+
+.form-card {
+  background: var(--signin-card);
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.form-card h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.5vw, 1.95rem);
+}
+
+.form-card > p {
+  margin: 8px 0 22px;
+  color: var(--signin-muted);
+}
+
+.form-feedback {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.form-feedback.error {
+  background: #fdecea;
+  color: #8e1f1f;
+  border: 1px solid #f3c5c0;
+}
+
+.form-feedback.success {
+  background: #e9f7ef;
+  color: #175c35;
+  border: 1px solid #bce3cc;
+}
+
+.signin-form {
+  display: grid;
+  gap: 10px;
+}
+
+.signin-form label {
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+.signin-form input[type='email'],
+.signin-form input[type='password'] {
+  width: 100%;
+  border: 1px solid var(--signin-border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 0.96rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.signin-form input[type='email']:focus,
+.signin-form input[type='password']:focus {
+  outline: none;
+  border-color: #1b6f9f;
+  box-shadow: 0 0 0 3px rgba(28, 121, 172, 0.18);
+}
+
+.signin-row {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.remember-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--signin-muted);
+}
+
+.signin-row a,
+.signup-line a {
+  color: var(--signin-strong);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signin-row a:hover,
+.signup-line a:hover {
+  text-decoration: underline;
+}
+
+.signin-form button {
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(120deg, var(--signin-strong), var(--signin-strong-2));
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.signin-form button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.signin-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+  transform: none;
+  filter: none;
+}
+
+.signup-line {
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+  color: var(--signin-muted);
+}
+
+.link-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--signin-strong);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .signin-page {
+    padding: 14px;
+  }
+
+  .signin-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-column {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
